@@ -33,7 +33,12 @@
       # only IPMI console.
       # =====================================================================
       "ssh-ed25519 <your-ssh-public-key>"
+      "ssh-ed25519 <your-ssh-public-key>"
     ];
+    # Fallback password login for cases where no trusted machine has this
+    # host's key yet. Hash lives only on the server, never in this repo -
+    # this repo (public) only ever references the file path.
+    hashedPasswordFile = "/etc/nixos/secrets/user-password-hash";
   };
 
   security.sudo.wheelNeedsPassword = false;
@@ -42,7 +47,7 @@
   services.openssh = {
     enable = true;
     settings = {
-      PasswordAuthentication = false;
+      PasswordAuthentication = true;
       KbdInteractiveAuthentication = false;
       PermitRootLogin = "no";
     };
