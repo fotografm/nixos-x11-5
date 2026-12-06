@@ -418,3 +418,10 @@ container is attached to br0 (`incus config show <name> --expanded | grep parent
 
 **Incus web UI unreachable** — `sudo ss -ltn | grep 8443` to check if daemon is
 listening. If not: `sudo systemctl status incus`.
+
+## Site addresses and keys
+
+No real IP addresses or SSH keys are kept in this repository: addresses use the
+documentation ranges 192.0.2.x / 198.51.100.x / 203.0.113.x and SSH keys read
+`ssh-ed25519 <your-ssh-public-key>`. Put in your own addresses, gateway, DNS
+and public keys before building, and do not commit them back to a public repo.
